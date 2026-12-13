@@ -25,11 +25,13 @@
 {$IMAGEBASE $400000}
 {$DEFINE DEBUG}
 {$ENDIF IMPLICITBUILDING}
+{$DESCRIPTION 'Pure Delphi document-to-text extraction - runtime'}
 {$RUNONLY}
 {$IMPLICITBUILD ON}
 
 requires
-  rtl;
+  rtl,
+  AiPdf;
 
 contains
   uExtract.Result      in 'Src\uExtract.Result.pas',

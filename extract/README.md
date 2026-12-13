@@ -29,6 +29,48 @@ companion `pdf/` library (required only for PDF support).
 
 ---
 
+## Installation
+
+### Supported versions
+
+| Delphi | Win32 | Win64 | Linux64 |
+|---|:---:|:---:|:---:|
+| 13 Florence | ✅ | ✅ | ✅ |
+| 12 Athens | ✅ | ✅ | — |
+| 11 Alexandria | ✅ | ✅ | — |
+
+The library uses only the RTL (`System.Zip`, `System.JSON`...), so other RTL targets (macOS,
+iOS, Android) should compile too, but they are not tested.
+
+### Requires the Pure Delphi PDF Library
+
+The `AiExtract` package requires the `AiPdf` package (`requires rtl, AiPdf`) for `.pdf`
+support, so both can be installed side by side without duplicating the PDF units.
+Install the [Pure Delphi PDF Library](../pdf/README.md#installation) first (GetIt:
+**Pure Delphi PDF Library**; release:
+[pdf-v1.0.0](https://github.com/gustavoeenriquez/delphi-libraries/releases/tag/pdf-v1.0.0)).
+
+### From GetIt
+
+Search for **Pure Delphi Document Extract** in *Tools → GetIt Package Manager*. GetIt
+compiles the `AiExtract` package and adds `Src` and `Src\Converters` to the library path.
+
+### Manually
+
+1. Build the `AiPdf` package (see the PDF library's README).
+2. Open `AiExtract.dproj` (runtime package; it contains every unit of `Src` and
+   `Src\Converters`) and build it for each platform you target (*Project → Build*).
+3. Add the library paths below, or add `AiPdf` and `AiExtract` to the runtime packages of
+   your project.
+
+The package has no design-time part: there are no components to install in the palette.
+You use `TAiExtractLib` from code (see [Quick start](#quick-start)).
+
+To uninstall, remove the paths from the library path and delete the `AiExtract`
+`.bpl`/`.dcp` files from your BPL/DCP output folders.
+
+---
+
 ## Library paths (IDE)
 
 In **Tools → Options → Language → Delphi → Library** add, for each target platform:
@@ -268,7 +310,8 @@ This avoids `System.XML` and any third-party XML library entirely.
 
 ```
 extract/
-  AiExtract.dpk               Delphi package (open in IDE to install)
+  AiExtract.dpk               Runtime package (requires rtl and AiPdf)
+  AiExtract.dproj             Package project (Win32, Win64, Linux64)
   Src/
     uExtract.Result.pas       TConversionResult
     uExtract.StreamInfo.pas   TStreamInfo
@@ -302,6 +345,6 @@ extract/
 | Dependency | Required for |
 |-----------|-------------|
 | Delphi RTL (`System.*`) | Everything |
-| `pdf/Src/Core` (this repo) | `.pdf` conversion only |
+| `pdf/Src/Core` (this repo) | `.pdf` conversion only (the `AiExtract` package requires `AiPdf`) |
 
 All other converters depend exclusively on the Delphi RTL.

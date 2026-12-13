@@ -31,6 +31,39 @@ No DLLs, no C bindings, no external dependencies beyond the Delphi RTL.
 
 ---
 
+## Installation
+
+### Supported versions
+
+| Delphi | Win32 | Win64 | Linux64 |
+|---|:---:|:---:|:---:|
+| 13 Florence | ✅ | ✅ | ✅ |
+| 12 Athens | ✅ | ✅ | — |
+| 11 Alexandria | ✅ | ✅ | — |
+
+The core (`Src\Core`) uses only the RTL, so other RTL targets (macOS, iOS, Android) should
+compile too, but they are not tested. On Windows, `uPDF.Image` uses WIC as an extra decoder;
+elsewhere it is left out with `{$IFDEF MSWINDOWS}`.
+
+### From GetIt
+
+Search for **Pure Delphi PDF Library** in *Tools → GetIt Package Manager*. GetIt compiles
+the `AiPdf` package and adds `Src\Core` to the library path.
+
+### Manually
+
+1. Open `AiPdf.dproj` (runtime package, requires only `rtl`; it contains every unit of
+   `Src\Core`).
+2. Build it for each platform you target (*Project → Build*).
+3. Add `Src\Core` to the library path (see below), or add `AiPdf` to the runtime packages of
+   your project.
+
+The package has no design-time part: there are no components to install in the palette.
+You use the classes from code (see [Usage examples](#usage-examples)).
+
+To uninstall, remove `Src\Core` from the library path and delete the `AiPdf` `.bpl`/`.dcp`
+files from your BPL/DCP output folders.
+
 ## Library paths (IDE)
 
 In **Tools → Options → Language → Delphi → Library** add the paths you need:

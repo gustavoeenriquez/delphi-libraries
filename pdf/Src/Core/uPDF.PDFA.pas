@@ -692,6 +692,9 @@ begin
   end;
 end;
 
+type
+  TNumsArr731 = array[0..3] of Double;
+
 procedure TPdfaJob.FixDict(D: TPDFDictionary; IsStream: Boolean);
 var
   A: TPDFDictionary;
@@ -728,7 +731,7 @@ begin
       if (Ro <> nil) and Ro.IsArray and (Ro.AsArray.Count >= 4) then
       begin
         var R := Ro.AsArray;
-        var Nums: array[0..3] of Double;
+        var Nums: TNumsArr731;
         for var K := 0 to 3 do
         begin
           var V := Res(R.Items(K));

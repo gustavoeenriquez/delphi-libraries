@@ -593,6 +593,10 @@ begin
   else Result := TPDFDeviceGray.Create;
 end;
 
+type
+  TGammaArr632 = array[0..2] of Single;
+  TMatrixArr633 = array[0..8] of Single;
+
 class function TPDFColorSpaceFactory.BuildFromArray(AArr: TPDFArray;
   AResolver: IObjectResolver): TPDFColorSpace;
 var
@@ -629,8 +633,8 @@ begin
     var Params: TPDFDictionary := nil;
     if (AArr.Count > 1) then
       Params := TPDFDictionary(AArr.Get(1));
-    var Gamma: array[0..2] of Single;
-    var Matrix: array[0..8] of Single;
+    var Gamma: TGammaArr632;
+    var Matrix: TMatrixArr633;
     var Wx := 1.0; var Wy := 1.0; var Wz := 1.0;
     Gamma[0] := 1; Gamma[1] := 1; Gamma[2] := 1;
     Matrix[0] := 1; Matrix[1] := 0; Matrix[2] := 0;

@@ -25,9 +25,59 @@ package AiPdf;
 {$IMAGEBASE $400000}
 {$DEFINE DEBUG}
 {$ENDIF IMPLICITBUILDING}
+{$DESCRIPTION 'Pure Delphi PDF Library - runtime'}
+{$RUNONLY}
 {$IMPLICITBUILD ON}
 
 requires
   rtl;
+
+contains
+  uPDF.AcroForms in 'Src\Core\uPDF.AcroForms.pas',
+  uPDF.AcroForms.Fill in 'Src\Core\uPDF.AcroForms.Fill.pas',
+  uPDF.Annotations in 'Src\Core\uPDF.Annotations.pas',
+  uPDF.CCITTFax in 'Src\Core\uPDF.CCITTFax.pas',
+  uPDF.ColorSpace in 'Src\Core\uPDF.ColorSpace.pas',
+  uPDF.ContentStream in 'Src\Core\uPDF.ContentStream.pas',
+  uPDF.Crypto in 'Src\Core\uPDF.Crypto.pas',
+  uPDF.Document in 'Src\Core\uPDF.Document.pas',
+  uPDF.EmbeddedFont in 'Src\Core\uPDF.EmbeddedFont.pas',
+  uPDF.Encryption in 'Src\Core\uPDF.Encryption.pas',
+  uPDF.Errors in 'Src\Core\uPDF.Errors.pas',
+  uPDF.Filters in 'Src\Core\uPDF.Filters.pas',
+  uPDF.Font in 'Src\Core\uPDF.Font.pas',
+  uPDF.FontCFF in 'Src\Core\uPDF.FontCFF.pas',
+  uPDF.FontCMap in 'Src\Core\uPDF.FontCMap.pas',
+  uPDF.FontProgram in 'Src\Core\uPDF.FontProgram.pas',
+  uPDF.FontType1 in 'Src\Core\uPDF.FontType1.pas',
+  uPDF.GraphicsState in 'Src\Core\uPDF.GraphicsState.pas',
+  uPDF.Image in 'Src\Core\uPDF.Image.pas',
+  uPDF.ImageExtractor in 'Src\Core\uPDF.ImageExtractor.pas',
+  uPDF.IncrementalUpdate in 'Src\Core\uPDF.IncrementalUpdate.pas',
+  uPDF.JBIG2 in 'Src\Core\uPDF.JBIG2.pas',
+  uPDF.Lexer in 'Src\Core\uPDF.Lexer.pas',
+  uPDF.Metadata in 'Src\Core\uPDF.Metadata.pas',
+  uPDF.Objects in 'Src\Core\uPDF.Objects.pas',
+  uPDF.Outline in 'Src\Core\uPDF.Outline.pas',
+  uPDF.PDFA in 'Src\Core\uPDF.PDFA.pas',
+  uPDF.PageCopy in 'Src\Core\uPDF.PageCopy.pas',
+  uPDF.PageOperations in 'Src\Core\uPDF.PageOperations.pas',
+  uPDF.Parser in 'Src\Core\uPDF.Parser.pas',
+  uPDF.RedactDocument in 'Src\Core\uPDF.RedactDocument.pas',
+  uPDF.Redaction in 'Src\Core\uPDF.Redaction.pas',
+  uPDF.ScanDetector in 'Src\Core\uPDF.ScanDetector.pas',
+  uPDF.SignatureWriter in 'Src\Core\uPDF.SignatureWriter.pas',
+  uPDF.Signatures in 'Src\Core\uPDF.Signatures.pas',
+  uPDF.StdFonts in 'Src\Core\uPDF.StdFonts.pas',
+  uPDF.TIFF in 'Src\Core\uPDF.TIFF.pas',
+  uPDF.TOC in 'Src\Core\uPDF.TOC.pas',
+  uPDF.TTFParser in 'Src\Core\uPDF.TTFParser.pas',
+  uPDF.TTFSubset in 'Src\Core\uPDF.TTFSubset.pas',
+  uPDF.TextExtractor in 'Src\Core\uPDF.TextExtractor.pas',
+  uPDF.TextSearch in 'Src\Core\uPDF.TextSearch.pas',
+  uPDF.Types in 'Src\Core\uPDF.Types.pas',
+  uPDF.Watermark in 'Src\Core\uPDF.Watermark.pas',
+  uPDF.Writer in 'Src\Core\uPDF.Writer.pas',
+  uPDF.XRef in 'Src\Core\uPDF.XRef.pas';
 
 end.

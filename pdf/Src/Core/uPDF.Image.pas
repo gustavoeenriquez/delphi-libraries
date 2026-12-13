@@ -875,6 +875,9 @@ begin
   if N < Length(A) then Result := A[N] else Result := 0;
 end;
 
+type
+  TLutArr901 = array[0..255, 0..2] of Byte;
+
 function TPDFImage.ToRGBA: TBytes;
 var
   W, H, I, J: Integer;
@@ -898,7 +901,7 @@ begin
     [TPDFColorSpaceKind.DeviceGray, TPDFColorSpaceKind.CalGray,
      TPDFColorSpaceKind.ICCBased]) then
   begin
-    var Lut: array[0..255, 0..2] of Byte;
+    var Lut: TLutArr901;
     var MaxV := (1 shl Min(FInfo.BitsPerComponent, 8)) - 1;
     var Comp: TArray<Single>;
     SetLength(Comp, 1);

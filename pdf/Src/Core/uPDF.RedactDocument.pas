@@ -404,6 +404,9 @@ begin
   WalkXObjects(APage, APageIndex, Data, ResDict, AM, ABoxes, ADepth);
 end;
 
+type
+  TCornersArr448 = array[0..3] of TPointF;
+
 procedure TPDFDocumentRedactor.RedactImage(APage: TPDFPage; APageIndex: Integer;
   AStm: TPDFStream; const ACTM: TPDFMatrix; const ABoxes: TArray<TRectF>);
 var
@@ -445,7 +448,7 @@ var
     begin
       var MinX := MaxDouble; var MaxX := -MaxDouble;
       var MinY := MaxDouble; var MaxY := -MaxDouble;
-      var Corners: array[0..3] of TPointF;
+      var Corners: TCornersArr448;
       Corners[0] := TPointF.Create(B.Left, B.Top);
       Corners[1] := TPointF.Create(B.Right, B.Top);
       Corners[2] := TPointF.Create(B.Left, B.Bottom);

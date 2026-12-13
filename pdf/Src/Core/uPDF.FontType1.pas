@@ -216,6 +216,9 @@ begin
   inherited;
 end;
 
+type
+  TMArr230 = array[0..5] of Double;
+
 procedure TType1Program.ParseClearText(const AText: TBytes);
 var
   T: TPSTokens;
@@ -227,7 +230,7 @@ begin
     Tok := T.Next;
     if Tok = '/FontMatrix' then
     begin
-      var M: array[0..5] of Double;
+      var M: TMArr230;
       var Open := T.Next;
       if (Open = '[') or (Open = '{') then
       begin
